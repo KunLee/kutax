@@ -14,7 +14,7 @@ permissions:
 jobs:
   # Only dev is merged into main, so production only ever receives what was already tested on dev.
   merge-source:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
