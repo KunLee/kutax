@@ -1,0 +1,29 @@
+{
+  "displayName": "KuTax background job failed",
+  "combiner": "OR",
+  "enabled": true,
+  "conditions": [
+    {
+      "displayName": "At least one failed receipt, export or rule-pack job",
+      "conditionThreshold": {
+        "filter": "resource.type=\"cloud_run_revision\" AND metric.type=\"logging.googleapis.com/user/kutax_background_job_failed\"",
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 0,
+        "duration": "0s",
+        "aggregations": [
+          {
+            "alignmentPeriod": "300s",
+            "perSeriesAligner": "ALIGN_DELTA",
+            "crossSeriesReducer": "REDUCE_SUM"
+          }
+        ],
+        "trigger": { "count": 1 }
+      }
+    }
+  ],
+  "documentation": {
+    "content": "A KuTax background job logged `Background job failed`. Check receipt reading, tax-pack export and rule-pack drafting. Created by scripts/Setup-Monitoring.ps1.",
+    "mimeType": "text/markdown"
+  },
+  "notificationChannels": ["NOTIFICATION_CHANNEL"]
+}

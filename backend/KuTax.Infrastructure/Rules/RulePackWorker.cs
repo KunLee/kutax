@@ -118,6 +118,7 @@ public sealed class RulePackWorker(IServiceScopeFactory scopes,ILogger<RulePackW
             pack.ErrorCode=error switch{InvalidOperationException=>"NotConfigured",InvalidDataException=>"SourceUnavailable",HttpRequestException=>"Unavailable",JsonException=>"InvalidAnswer",_=>"Failed"};
             pack.Status=pack.Attempts>=MaxAttempts||pack.ErrorCode=="NotConfigured"?"Failed":"Queued";pack.LeaseUntil=DateTimeOffset.UtcNow.AddMinutes(15*pack.Attempts);
             logger.LogWarning("Rule pack draft for FY {Year} attempt {Attempt} failed ({ExceptionType}).",pack.FinancialYearStart,pack.Attempts,error.GetType().Name);
+            if(pack.Status=="Failed") logger.LogError("Background job failed: rule-pack FY {Year} {Code}", pack.FinancialYearStart, pack.ErrorCode);
         }
         await db.SaveChangesAsync(CancellationToken.None);
         return true;

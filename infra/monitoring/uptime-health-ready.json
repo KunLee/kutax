@@ -1,0 +1,27 @@
+{
+  "displayName": "KuTax /api/health/ready",
+  "monitoredResource": {
+    "type": "uptime_url",
+    "labels": {
+      "project_id": "PROJECT_ID",
+      "host": "kutax.com.au"
+    }
+  },
+  "httpCheck": {
+    "path": "/api/health/ready",
+    "port": 443,
+    "useSsl": true,
+    "validateSsl": true,
+    "requestMethod": "GET",
+    "acceptedResponseStatusCodes": [{ "statusValue": 200 }]
+  },
+  "period": "60s",
+  "timeout": "10s",
+  "selectedRegions": ["USA", "EUROPE", "ASIA_PACIFIC"],
+  "contentMatchers": [
+    {
+      "content": "ready",
+      "matcher": "CONTAINS_STRING"
+    }
+  ]
+}

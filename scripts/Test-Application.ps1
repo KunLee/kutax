@@ -34,11 +34,15 @@ function Request([string] $Path, [int] $Expected, [string] $Method = 'GET', $Bod
 }
 
 $null = Request '/api/health/ready' 200
-foreach ($path in @('/', '/workspace')) {
+foreach ($path in @('/', '/review', '/privacy', '/terms', '/contact')) {
     $html = (Request $path 200).Content
     if ($html -notmatch '<app-root>') { throw "SPA assets are missing at $path." }
     if ($html -match '<script\b(?![^>]*\bsrc=)[^>]*>') { throw "Inline script at $path conflicts with the app's Content Security Policy." }
 }
+$unknown = Request '/workspace' 404
+if ($unknown.Content -notmatch '<app-root>') { throw 'Unknown routes should still return the SPA shell with HTTP 404.' }
+$robots = Request '/robots.txt' 200
+if ($robots.Content -notmatch 'Disallow: /') { throw 'robots.txt should disallow indexing.' }
 $null = Request '/api/unknown' 404
 $null = Request '/api/auth/session' 401
 $credentials = @{ email = 'demo@kutax.test'; password = $settings['DEVELOPMENT_SEED_PASSWORD'] }

@@ -92,6 +92,8 @@ If you deploy by hand with other options, set the matching variables so CI deplo
 
 **What CI can't do (on purpose):** store or change secrets, enable APIs, or create the first administrator. `Deploy-CloudRun.ps1 -Unattended` stops with a clear message if anything is missing; run the script by hand to add it. To change a secret (for example a new Supabase password), run the script by hand after deleting that secret in Secret Manager, or add a new version in the console.
 
+See [monitoring.md](monitoring.md) for uptime and error alerts, and [OWNER_ACTIONS.md](OWNER_ACTIONS.md) for backups, DMARC and other manual tasks.
+
 **Protect `main`** (*Settings → Branches → Add rule* for `main`, or a ruleset):
 - require a pull request before merging;
 - require the status checks **foundation** and **merge-source** to pass;

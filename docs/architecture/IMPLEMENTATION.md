@@ -363,4 +363,13 @@ The automated app accessibility audit is done. A manual screen-reader pass and t
   - The sign-in page loads on phone and desktop with no errors.
 - **Tests:** 91 API and 44 frontend tests pass.
 
-Remaining for the M6 gate: manual screen-reader and report-readability review, the AI evaluation (owner action), the real-receipt personal pilot after the owner reviews privacy/consent settings (owner action), a broad M5 regression after M6 changes, and hosted CI. Do not declare delivery-ready yet.
+Remaining for the M6 gate: manual screen-reader and report-readability review, the AI evaluation (owner action), the real-receipt personal pilot after the owner reviews privacy/consent settings (owner action), a broad M5 regression after M6 changes. Hosted CI has since run; see the 30 December 2026 note below. Do not declare delivery-ready yet.
+
+**Review follow-up (30 December 2026).**
+- **Hosted CI.** GitHub Actions **Build and test** has run and passed on `dev` and `main`, including the 18 October 2026 run on `main` after pull request #3. Earlier notes that hosted CI was unverified are out of date.
+- **Production.** KuTax is deployed for personal use at https://kutax.com.au. Registration stays closed. This change does not enable registration, alter DNS, or write secrets.
+- **Security servicing.** .NET packages, SDK and runtime image moved to 10.0.16 / 10.0.405. Frontend overrides pin Zod 4.6.7 and Vite 8.3.8. Dependabot covers nuget, npm, docker and github-actions. CI audits production npm dependencies at high severity and fails on high or critical NuGet advisories.
+- **Public pages.** The sign-in screen shows the tax-pack disclaimer in English and Chinese. Draft Privacy, Terms and Contact pages are reachable without signing in and use placeholders such as `[ABN]` and `[contact email]`.
+- **Indexing and caching.** Pages send `noindex`, `robots.txt` disallows crawling, unknown routes return HTTP 404 with the SPA shell, hashed assets are cached as immutable, and `index.html` is not cached.
+- **Monitoring.** Uptime and alert templates live in `infra/monitoring/`; applying them is an owner action ([monitoring.md](../operations/monitoring.md)).
+- **Still owner actions:** [OWNER_ACTIONS.md](../operations/OWNER_ACTIONS.md). FY 2026–27 rule values were not added or activated.

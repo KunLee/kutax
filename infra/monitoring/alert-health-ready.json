@@ -1,0 +1,30 @@
+{
+  "displayName": "KuTax readiness check failed",
+  "combiner": "OR",
+  "enabled": true,
+  "conditions": [
+    {
+      "displayName": "HTTPS uptime check for /api/health/ready failed",
+      "conditionThreshold": {
+        "filter": "metric.type=\"monitoring.googleapis.com/uptime_check/check_passed\" AND metric.labels.check_id=\"UPTIME_CHECK_ID\" AND resource.type=\"uptime_url\"",
+        "comparison": "COMPARISON_LT",
+        "thresholdValue": 1,
+        "duration": "180s",
+        "aggregations": [
+          {
+            "alignmentPeriod": "60s",
+            "perSeriesAligner": "ALIGN_FRACTION_TRUE",
+            "crossSeriesReducer": "REDUCE_MEAN",
+            "groupByFields": ["resource.label.host"]
+          }
+        ],
+        "trigger": { "count": 1 }
+      }
+    }
+  ],
+  "documentation": {
+    "content": "KuTax GET /api/health/ready did not return HTTP 200 with a ready body. Check Cloud Run, Supabase and R2. This policy is created by scripts/Setup-Monitoring.ps1.",
+    "mimeType": "text/markdown"
+  },
+  "notificationChannels": ["NOTIFICATION_CHANNEL"]
+}

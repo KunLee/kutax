@@ -114,7 +114,35 @@
   </main>
   <footer class="footer">
     <span>{{ 'KuTax keeps your documents in private storage, served only to your account.' | t }}</span>
-    <span><a routerLink="/help">{{ 'Help' | t }}</a> {{ '· Preparation only · KuTax never lodges your return.' | t }}</span>
+    <span>
+      <a routerLink="/help">{{ 'Help' | t }}</a>
+      · <a routerLink="/privacy">{{ 'Privacy' | t }}</a>
+      · <a routerLink="/terms">{{ 'Terms' | t }}</a>
+      · <a routerLink="/contact">{{ 'Contact' | t }}</a>
+      {{ '· Preparation only · KuTax never lodges your return.' | t }}
+    </span>
+  </footer>
+} @else if (publicPage()) {
+  <header class="header public-header">
+    <a class="brand" routerLink="/" [attr.aria-label]="'KuTax home' | t">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+      <span class="brand-name">KuTax</span>
+    </a>
+    <div class="tools">
+      <button class="btn btn--small" type="button" (click)="i18n.set(i18n.language() === 'zh' ? 'en' : 'zh')" [attr.lang]="i18n.language() === 'zh' ? 'en-AU' : 'zh-CN'">{{ i18n.language() === 'zh' ? 'English' : '切换到中文' }}</button>
+      <a class="btn btn--small btn--primary" routerLink="/">{{ 'Sign in' | t }}</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <router-outlet />
+  </main>
+  <footer class="footer footer--public">
+    <span>{{ disclaimer | t }}</span>
+    <span>
+      <a routerLink="/privacy">{{ 'Privacy' | t }}</a>
+      · <a routerLink="/terms">{{ 'Terms' | t }}</a>
+      · <a routerLink="/contact">{{ 'Contact' | t }}</a>
+    </span>
   </footer>
 } @else {
   <main id="main" class="welcome" [class.has-invite]="invite()">
@@ -194,5 +222,14 @@
           {{ 'Already have an account?' | t }} <button class="link" type="button" (click)="switchMode('signin')">{{ 'Sign in' | t }}</button></p>
       }
     </section>
+    <footer class="welcome-legal">
+      <p>{{ disclaimer | t }}</p>
+      <p>
+        <button class="link" type="button" (click)="i18n.set(i18n.language() === 'zh' ? 'en' : 'zh')" [attr.lang]="i18n.language() === 'zh' ? 'en-AU' : 'zh-CN'">{{ i18n.language() === 'zh' ? 'English' : '切换到中文' }}</button>
+        · <a routerLink="/privacy">{{ 'Privacy' | t }}</a>
+        · <a routerLink="/terms">{{ 'Terms' | t }}</a>
+        · <a routerLink="/contact">{{ 'Contact' | t }}</a>
+      </p>
+    </footer>
   </main>
 }

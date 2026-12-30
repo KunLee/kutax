@@ -52,6 +52,7 @@ public sealed class ExportWorker(IServiceScopeFactory scopes,ILogger<ExportWorke
             await Cleanup(scope,files);var code=error is InvalidDataException?"EvidenceIntegrity":"ExportUnavailable";var status=job.Attempts>=3||code=="EvidenceIntegrity"?"Failed":"Queued";
             await db.ExportJobs.Where(j=>j.Id==job.Id&&j.LeaseToken==token).ExecuteUpdateAsync(s=>s.SetProperty(j=>j.Status,status).SetProperty(j=>j.ErrorCode,code).SetProperty(j=>j.LeaseUntil,(DateTimeOffset?)null).SetProperty(j=>j.AvailableAt,DateTimeOffset.UtcNow.AddSeconds(10*job.Attempts)),ct);
             logger.LogWarning("Export job {Id} attempt {Attempt} ended with {Code} ({ExceptionType}).",job.Id,job.Attempts,code,error.GetType().Name);
+            if(status=="Failed") logger.LogError("Background job failed: export {JobId} {Code}", job.Id, code);
         }
         return true;
     }
