@@ -1,4 +1,4 @@
-FROM node:26.11.1-trixie-slim AS frontend
+FROM node:26.15.1-trixie-slim AS frontend
 WORKDIR /src/frontend
 RUN npm install --global npm@12.2.0 --no-fund --no-audit
 COPY frontend/package*.json ./
