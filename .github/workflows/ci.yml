@@ -107,7 +107,7 @@ jobs:
           test "$(curl --silent -o /tmp/unknown.html -w '%{http_code}' http://localhost:5080/workspace)" = '404'
           grep -q '<app-root>' /tmp/unknown.html
           curl --silent -D - -o /dev/null http://localhost:5080/ | grep -qi 'x-robots-tag: noindex'
-          hashed="$(curl --silent http://localhost:5080/ | grep -oE 'main-[A-Za-z0-9_-]+\\.js' | head -n1)"
+          hashed="$(curl --silent http://localhost:5080/ | grep -oE 'main-[A-Za-z0-9_-]+\.js' | head -n1)"
           test -n "$hashed"
           curl --silent -D - -o /dev/null "http://localhost:5080/$hashed" | grep -qi 'cache-control: public, max-age=31536000, immutable'
           curl --silent -D - -o /dev/null http://localhost:5080/ | grep -qi 'cache-control: no-cache'
