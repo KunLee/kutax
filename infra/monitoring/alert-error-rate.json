@@ -1,0 +1,37 @@
+{
+  "displayName": "KuTax Cloud Run 5xx error rate",
+  "combiner": "OR",
+  "enabled": true,
+  "conditions": [
+    {
+      "displayName": "Cloud Run 5xx responses above 5% for 5 minutes",
+      "conditionThreshold": {
+        "filter": "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"kutax\" AND metric.type=\"run.googleapis.com/request_count\" AND metric.labels.response_code_class=\"5xx\"",
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 0.05,
+        "duration": "300s",
+        "aggregations": [
+          {
+            "alignmentPeriod": "60s",
+            "perSeriesAligner": "ALIGN_RATE",
+            "crossSeriesReducer": "REDUCE_SUM"
+          }
+        ],
+        "denominatorFilter": "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"kutax\" AND metric.type=\"run.googleapis.com/request_count\"",
+        "denominatorAggregations": [
+          {
+            "alignmentPeriod": "60s",
+            "perSeriesAligner": "ALIGN_RATE",
+            "crossSeriesReducer": "REDUCE_SUM"
+          }
+        ],
+        "trigger": { "count": 1 }
+      }
+    }
+  ],
+  "documentation": {
+    "content": "More than 5% of KuTax Cloud Run requests returned 5xx for five minutes. Inspect Cloud Run logs. Created by scripts/Setup-Monitoring.ps1.",
+    "mimeType": "text/markdown"
+  },
+  "notificationChannels": ["NOTIFICATION_CHANNEL"]
+}

@@ -330,6 +330,16 @@ main {
   margin: 20px 0 0;
   padding-top: 16px;
 }
+.welcome-legal {
+  color: var(--ink-soft);
+  font-size: 13px;
+  grid-column: 1 / -1;
+  line-height: 1.5;
+}
+.welcome-legal p { margin: 0 0 8px; }
+.public-header { grid-template-columns: 1fr auto; }
+.footer--public { display: flex; }
+.footer a { color: inherit; }
 
 // ---------- Tablets and phones ----------
 @media (max-width: 960px) {
@@ -374,6 +384,11 @@ main {
   }
   .footer {
     display: none;
+  }
+  .footer--public,
+  .welcome-legal {
+    display: block;
+    margin: 0 16px 24px;
   }
   .welcome {
     grid-template-areas: 'copy' 'board' 'signin';

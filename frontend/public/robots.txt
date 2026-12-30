@@ -1,0 +1,3 @@
+# KuTax is a personal workspace. Search engines should not index it.
+User-agent: *
+Disallow: /

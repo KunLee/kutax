@@ -6,7 +6,7 @@ on:
   push:
     branches: [dev, main]
   pull_request:
-    branches: [main]
+    branches: [dev, main]
 
 permissions:
   contents: read
@@ -14,7 +14,7 @@ permissions:
 jobs:
   # Only dev is merged into main, so production only ever receives what was already tested on dev.
   merge-source:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -41,23 +41,29 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - name: Use the pinned stable npm release
-        run: npm install --global npm@12.2.0 --no-fund --no-audit
+        run: npm install --global npm@12.2.0 --no-fund
       - name: Restore and test backend
         run: |
           dotnet tool restore
           dotnet restore backend/KuTax.sln --locked-mode
           dotnet test --solution backend/KuTax.sln -c Release --no-restore
           dotnet ef migrations has-pending-model-changes --project backend/KuTax.Infrastructure --startup-project backend/KuTax.Api
+      - name: Audit backend packages for high or critical advisories
+        run: |
+          dotnet list backend/KuTax.sln package --vulnerable --include-transitive --format json > /tmp/nuget-audit.json
+          python3 scripts/Fail-OnHighNugetAudit.py /tmp/nuget-audit.json
       - name: Build and test frontend
         working-directory: frontend
         run: |
-          npm ci --no-fund --no-audit
+          npm ci --no-fund
+          npm audit --omit=dev --audit-level=high
           npm run build
           npm test
       - name: Test the Cloudflare Worker (own domain)
         working-directory: infra/cloudflare
         run: |
-          npm ci --no-fund --no-audit
+          npm ci --no-fund
+          npm audit --omit=dev --audit-level=high
           npm test
           npx wrangler deploy --dry-run
       - name: Generate ephemeral service credentials
@@ -94,8 +100,17 @@ jobs:
           docker compose -f infra/compose.yaml --profile app up -d app
           curl --fail --retry 15 --retry-all-errors --retry-delay 2 http://localhost:5080/api/health/ready
           curl --fail http://localhost:5080/ | grep -q '<app-root>'
-          curl --fail http://localhost:5080/workspace | grep -q '<app-root>'
+          curl --fail http://localhost:5080/review | grep -q '<app-root>'
+          curl --fail http://localhost:5080/privacy | grep -q '<app-root>'
+          curl --fail http://localhost:5080/robots.txt | grep -q 'Disallow: /'
           test "$(curl --silent -o /dev/null -w '%{http_code}' http://localhost:5080/api/unknown)" = '404'
+          test "$(curl --silent -o /tmp/unknown.html -w '%{http_code}' http://localhost:5080/workspace)" = '404'
+          grep -q '<app-root>' /tmp/unknown.html
+          curl --silent -D - -o /dev/null http://localhost:5080/ | grep -qi 'x-robots-tag: noindex'
+          hashed="$(curl --silent http://localhost:5080/ | grep -oE 'main-[A-Za-z0-9_-]+\.js' | head -n1)"
+          test -n "$hashed"
+          curl --silent -D - -o /dev/null "http://localhost:5080/$hashed" | grep -qi 'cache-control: public, max-age=31536000, immutable'
+          curl --silent -D - -o /dev/null http://localhost:5080/ | grep -qi 'cache-control: no-cache'
       - name: Verify PostgreSQL, private storage and user lifecycle through the running image
         env:
           KUTAX_APP_URL: http://localhost:5080

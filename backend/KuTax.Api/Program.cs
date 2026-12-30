@@ -136,10 +136,22 @@ app.Use(async (context, next) =>
     context.Response.Headers["Referrer-Policy"] = "no-referrer";
     context.Response.Headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
     if (context.Request.Path.StartsWithSegments("/api")) context.Response.Headers.CacheControl = "no-store";
+    else context.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
     await next(context);
 });
 app.UseDefaultFiles();
-app.UseStaticFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = ctx =>
+    {
+        var path = ctx.Context.Request.Path;
+        if (SpaRoutes.IsHashedAsset(path))
+            ctx.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
+        else
+            ctx.Context.Response.Headers.CacheControl = "no-cache";
+        ctx.Context.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+    }
+});
 app.UseRouting();
 app.UseAuthentication();
 app.Use(async (context, next) =>
@@ -214,7 +226,21 @@ KuTax.Api.Features.Sharing.SharingEndpoints.MapSharing(app);
 KuTax.Api.Features.Reports.ReportEndpoints.MapReports(app);
 // An unknown API route must never return the SPA HTML with a success status.
 app.Map("/api/{**path}", () => Results.NotFound());
-app.MapFallbackToFile("index.html");
+// Known SPA routes return the shell with 200. Unknown paths still boot Angular, but with HTTP 404.
+app.MapFallback(async (HttpContext context, IWebHostEnvironment env) =>
+{
+    var index = Path.Combine(env.WebRootPath ?? Path.Combine(env.ContentRootPath, "wwwroot"), "index.html");
+    if (!File.Exists(index))
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
+    context.Response.StatusCode = SpaRoutes.IsKnown(context.Request.Path) ? StatusCodes.Status200OK : StatusCodes.Status404NotFound;
+    context.Response.ContentType = "text/html; charset=utf-8";
+    context.Response.Headers.CacheControl = "no-cache";
+    context.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+    await context.Response.SendFileAsync(index);
+});
 app.Run();
 
 public partial class Program;

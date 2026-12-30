@@ -36,6 +36,13 @@ export function cachePolicyFor(/** @type {Request} */ request, /** @type {string
   return { cacheEverything: true, cacheTtlByStatus: { '200-299': 31536000, '404': 60, '500-599': 0 } };
 }
 
+/** Origin Cache-Control can be replaced by Cloudflare's default 4-hour browser TTL; set the intended policy here. */
+export function cacheControlFor(/** @type {string} */ pathname) {
+  if (HASHED_ASSET.test(pathname)) return 'public, max-age=31536000, immutable';
+  if (pathname.startsWith('/api')) return undefined;
+  return 'no-cache';
+}
+
 /** A redirect KuTax sends to its run.app address is pointed back at the public host. */
 export function rewriteRedirect(/** @type {Response} */ response, /** @type {URL} */ origin, /** @type {URL} */ incoming) {
   const location = response.headers.get('Location');
@@ -80,8 +87,13 @@ export async function proxyRequest(request, env, fetchImpl = fetch) {
   if (client) upstream.headers.set(CLIENT_HEADER, client);
   const cache = cachePolicyFor(request, incoming.pathname);
   try {
-    const response = await fetchImpl(upstream, cache ? { cf: cache } : undefined);
-    return rewriteRedirect(response, origin, incoming);
+    const response = rewriteRedirect(await fetchImpl(upstream, cache ? { cf: cache } : undefined), origin, incoming);
+    const cacheControl = cacheControlFor(incoming.pathname);
+    if (!cacheControl || request.method !== 'GET') return response;
+    const headers = new Headers(response.headers);
+    headers.set('Cache-Control', cacheControl);
+    if (!incoming.pathname.startsWith('/api')) headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
   } catch (error) {
     console.error(JSON.stringify({ message: 'origin unreachable', error: error instanceof Error ? error.message : String(error) }));
     return new Response('KuTax is starting or unreachable. Try again in a moment.', { status: 502, headers: { 'Retry-After': '5' } });
