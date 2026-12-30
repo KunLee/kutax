@@ -99,6 +99,8 @@ npm --prefix frontend run build
 npm --prefix frontend test
 ```
 
+Golden tax snapshots, the OpenAPI contract, coverage floors and Playwright flows are described in [docs/testing/REGRESSION.md](docs/testing/REGRESSION.md). CI runs them in the `regression` job.
+
 The API tests run real Identity login/cookies, ownership checks, antiforgery validation, lockout and financial-year boundary tests against isolated SQLite databases. They do not stand in for PostgreSQL or RustFS verification.
 
 The three service integration tests explicitly skip without `KUTAX_INTEGRATION=1`. With dependencies started, provide explicit environment settings for portable test/CI runs, then run:

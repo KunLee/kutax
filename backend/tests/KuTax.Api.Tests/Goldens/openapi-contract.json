@@ -1,0 +1,980 @@
+{
+  "/api/accounts/me/avatar": {
+    "delete": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    },
+    "get": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    },
+    "put": {
+      "parameters": [],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/accounts/me/password": {
+    "post": {
+      "parameters": [],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/accounts/me/profile": {
+    "put": {
+      "parameters": [],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/accounts/{id}": {
+    "get": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/accounts/{id}/financial-year": {
+    "put": {
+      "parameters": [
+        "id"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/admin/ai-settings": {
+    "get": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    },
+    "put": {
+      "parameters": [],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/admin/ai-settings/models": {
+    "post": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/allocations/{id}/approve": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/allocations/{id}/evidence": {
+    "get": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    },
+    "put": {
+      "parameters": [
+        "id"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/auth/csrf": {
+    "get": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/auth/login": {
+    "post": {
+      "parameters": [],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/auth/logout": {
+    "post": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/auth/register": {
+    "post": {
+      "parameters": [],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/auth/registration": {
+    "get": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/auth/session": {
+    "get": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/documents": {
+    "get": {
+      "parameters": [
+        "category",
+        "kind",
+        "merchant",
+        "month",
+        "page",
+        "search",
+        "sort",
+        "state",
+        "year"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/documents/read-again": {
+    "post": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/documents/skip-batch": {
+    "post": {
+      "parameters": [],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/documents/{id}": {
+    "get": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/documents/{id}/content": {
+    "get": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/documents/{id}/delete": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/documents/{id}/manual": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/documents/{id}/retry": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/documents/{id}/review": {
+    "get": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/documents/{id}/take-over": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/exchange-rates/{currency}/{date}": {
+    "get": {
+      "parameters": [
+        "amount",
+        "currency",
+        "date"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/health/live": {
+    "get": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/health/ready": {
+    "get": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/import-batches": {
+    "post": {
+      "parameters": [],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/import-batches/{id}": {
+    "get": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/import-batches/{id}/complete": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/import-batches/{id}/items/{clientId}": {
+    "put": {
+      "parameters": [
+        "clientId",
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/import-batches/{id}/items/{clientId}/skip": {
+    "post": {
+      "parameters": [
+        "clientId",
+        "id"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/invitations/{token}": {
+    "get": {
+      "parameters": [
+        "token"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/privacy": {
+    "get": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    },
+    "put": {
+      "parameters": [],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/quick-review/{year}": {
+    "get": {
+      "parameters": [
+        "year"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/quick-review/{year}/approve": {
+    "post": {
+      "parameters": [
+        "year"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/quick-review/{year}/suggest": {
+    "post": {
+      "parameters": [
+        "year"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/reports/{year}": {
+    "get": {
+      "parameters": [
+        "year"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/rule-packs": {
+    "get": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/rule-packs/check": {
+    "post": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/rule-packs/draft": {
+    "post": {
+      "parameters": [],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/rule-packs/export/{year}": {
+    "get": {
+      "parameters": [
+        "year"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/rule-packs/import": {
+    "post": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/rule-packs/{id}": {
+    "get": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/rule-packs/{id}/activate": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/rule-packs/{id}/reject": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/sharing": {
+    "get": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/sharing/accept-link": {
+    "post": {
+      "parameters": [],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/sharing/activity": {
+    "get": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/sharing/invite": {
+    "post": {
+      "parameters": [],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/sharing/people": {
+    "get": {
+      "parameters": [
+        "q"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/sharing/{id}/accept": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/sharing/{id}/decline": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/sharing/{id}/end": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/sharing/{id}/resend": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/tax-exports": {
+    "get": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/tax-exports/{id}": {
+    "get": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/tax-exports/{id}/download": {
+    "get": {
+      "parameters": [
+        "id",
+        "lang"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/tax-exports/{id}/entry-progress": {
+    "put": {
+      "parameters": [
+        "id"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/tax-exports/{id}/files/{kind}": {
+    "get": {
+      "parameters": [
+        "id",
+        "kind"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/tax-exports/{id}/retry": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/tax-rules": {
+    "get": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/tax-rules/review-batch": {
+    "post": {
+      "parameters": [],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/tax-rules/{version}/review": {
+    "post": {
+      "parameters": [
+        "version"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/tax-years": {
+    "get": {
+      "parameters": [],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/tax-years/{year}/claims": {
+    "get": {
+      "parameters": [
+        "year"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/tax-years/{year}/export-preview": {
+    "get": {
+      "parameters": [
+        "year"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/tax-years/{year}/exports": {
+    "get": {
+      "parameters": [
+        "year"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    },
+    "post": {
+      "parameters": [
+        "year"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/transactions/{id}": {
+    "put": {
+      "parameters": [
+        "id"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/transactions/{id}/allocations": {
+    "get": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    },
+    "put": {
+      "parameters": [
+        "id"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/transactions/{id}/claim": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/transactions/{id}/dismiss": {
+    "put": {
+      "parameters": [
+        "id"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/transactions/{id}/prefill": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/users": {
+    "get": {
+      "parameters": [
+        "page",
+        "search"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    },
+    "post": {
+      "parameters": [],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/users/{id}": {
+    "put": {
+      "parameters": [
+        "id"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/users/{id}/administrator": {
+    "put": {
+      "parameters": [
+        "id"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/users/{id}/delete": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/users/{id}/note": {
+    "put": {
+      "parameters": [
+        "id"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/users/{id}/reset-password": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [
+        "application/json"
+      ],
+      "responses": [
+        "200"
+      ]
+    }
+  },
+  "/api/users/{id}/unlock": {
+    "post": {
+      "parameters": [
+        "id"
+      ],
+      "request": [],
+      "responses": [
+        "200"
+      ]
+    }
+  }
+}

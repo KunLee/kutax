@@ -373,3 +373,4 @@ Remaining for the M6 gate: manual screen-reader and report-readability review, t
 - **Indexing and caching.** Pages send `noindex`, `robots.txt` disallows crawling, unknown routes return HTTP 404 with the SPA shell, hashed assets are cached as immutable, and `index.html` is not cached.
 - **Monitoring.** Uptime and alert templates live in `infra/monitoring/`; applying them is an owner action ([monitoring.md](../operations/monitoring.md)).
 - **Still owner actions:** [OWNER_ACTIONS.md](../operations/OWNER_ACTIONS.md). FY 2026–27 rule values were not added or activated.
+- **Regression suite.** Golden FY2024-25 and FY2025-26 calculations, an OpenAPI contract snapshot, Playwright flows and coverage floors run in the CI `regression` job. See [REGRESSION.md](../testing/REGRESSION.md).

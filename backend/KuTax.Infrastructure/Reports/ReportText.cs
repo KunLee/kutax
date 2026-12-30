@@ -17,6 +17,9 @@ public sealed class ReportText
     private readonly bool forPdf;
     private ReportText(string language, Dictionary<string, string> text, bool forPdf) { Language = language; this.text = text; this.forPdf = forPdf; }
     public static ReportText For(string language, bool forPdf = true) => language == "zh" ? new("zh", Zh, forPdf) : new("en", En, forPdf);
+    /// <summary>Stable catalogue used by golden tests. Keys are the English source strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Catalogue(string language) =>
+        new SortedDictionary<string, string>(language == "zh" ? Zh : En, StringComparer.Ordinal);
     public string this[string key] => Breakable(text.TryGetValue(key, out var value) ? value : En[key]);
     /// <summary>The text without layout break points, for document metadata such as the PDF title.</summary>
     public string Plain(string key) => text.TryGetValue(key, out var value) ? value : En[key];

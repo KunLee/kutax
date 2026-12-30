@@ -1,0 +1,600 @@
+{
+  "financialYearStart": 2025,
+  "rules": [
+    {
+      "Version": "AU-2025-Donations-v1",
+      "Category": "Donations",
+      "Label": "Gifts and donations",
+      "Section": "Gifts or donations",
+      "PaperReference": "D9 J",
+      "ClaimTypes": [],
+      "WholeAmountOnly": true,
+      "Parameters": {
+        "minAmount": 2
+      },
+      "Deductible": "amount",
+      "checks": [
+        {
+          "When": "workUsePercent != 100 or reimbursement != 0",
+          "Status": "NeedsReview",
+          "Reason": "Gifts are claimed in full: use 100% and no reimbursement."
+        },
+        {
+          "When": "amount \u003C minAmount",
+          "Status": "Excluded",
+          "Reason": "Gifts under ${minAmount} aren\u0027t deductible."
+        }
+      ],
+      "examples": [
+        {
+          "Name": "Gift in full",
+          "Inputs": {
+            "amount": 50
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        },
+        {
+          "Name": "Below the minimum",
+          "Inputs": {
+            "amount": 1.5
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        },
+        {
+          "Name": "Apportioned gift",
+          "Inputs": {
+            "amount": 50,
+            "workUsePercent": 80
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "Gifts are claimed in full: use 100% and no reimbursement."
+        }
+      ]
+    },
+    {
+      "Version": "AU-2025-PhoneInternet-v1",
+      "Category": "PhoneInternet",
+      "Label": "Phone and internet",
+      "Section": "Other work-related expenses",
+      "PaperReference": "D5 E",
+      "ClaimTypes": [],
+      "WholeAmountOnly": false,
+      "Parameters": {},
+      "Deductible": "round2(amount * workUsePercent / 100) - reimbursement",
+      "checks": [],
+      "examples": [
+        {
+          "Name": "Full work use",
+          "Inputs": {
+            "amount": 440,
+            "workUsePercent": 100
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        },
+        {
+          "Name": "Rounded work portion less reimbursement",
+          "Inputs": {
+            "amount": 123.45,
+            "workUsePercent": 50,
+            "reimbursement": 1
+          },
+          "ClaimType": null,
+          "status": "Candidate",
+          "deductible": 60.73,
+          "reason": "Calculated by the reviewed rule: round2(amount * workUsePercent / 100) - reimbursement."
+        },
+        {
+          "Name": "No work use",
+          "Inputs": {
+            "amount": 100,
+            "workUsePercent": 0
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        },
+        {
+          "Name": "Work-use share of a bill",
+          "Inputs": {
+            "amount": 100,
+            "workUsePercent": 40
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        }
+      ]
+    },
+    {
+      "Version": "AU-2025-ProfessionalMembership-v1",
+      "Category": "ProfessionalMembership",
+      "Label": "Professional memberships",
+      "Section": "Other work-related expenses",
+      "PaperReference": "D5 E",
+      "ClaimTypes": [],
+      "WholeAmountOnly": false,
+      "Parameters": {},
+      "Deductible": "round2(amount * workUsePercent / 100) - reimbursement",
+      "checks": [],
+      "examples": [
+        {
+          "Name": "Full work use",
+          "Inputs": {
+            "amount": 440,
+            "workUsePercent": 100
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        },
+        {
+          "Name": "Rounded work portion less reimbursement",
+          "Inputs": {
+            "amount": 123.45,
+            "workUsePercent": 50,
+            "reimbursement": 1
+          },
+          "ClaimType": null,
+          "status": "Candidate",
+          "deductible": 60.73,
+          "reason": "Calculated by the reviewed rule: round2(amount * workUsePercent / 100) - reimbursement."
+        },
+        {
+          "Name": "No work use",
+          "Inputs": {
+            "amount": 100,
+            "workUsePercent": 0
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        }
+      ]
+    },
+    {
+      "Version": "AU-2025-SelfEducation-v1",
+      "Category": "SelfEducation",
+      "Label": "Self-education",
+      "Section": "Work-related self-education expenses",
+      "PaperReference": "D4 D",
+      "ClaimTypes": [
+        "K",
+        "I"
+      ],
+      "WholeAmountOnly": false,
+      "Parameters": {},
+      "Deductible": "round2(amount * workUsePercent / 100) - reimbursement",
+      "checks": [],
+      "examples": [
+        {
+          "Name": "Full work use",
+          "Inputs": {
+            "amount": 440,
+            "workUsePercent": 100
+          },
+          "ClaimType": "K",
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        },
+        {
+          "Name": "Rounded work portion less reimbursement",
+          "Inputs": {
+            "amount": 123.45,
+            "workUsePercent": 50,
+            "reimbursement": 1
+          },
+          "ClaimType": "K",
+          "status": "Candidate",
+          "deductible": 60.73,
+          "reason": "Calculated by the reviewed rule: round2(amount * workUsePercent / 100) - reimbursement."
+        },
+        {
+          "Name": "No work use",
+          "Inputs": {
+            "amount": 100,
+            "workUsePercent": 0
+          },
+          "ClaimType": "K",
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        },
+        {
+          "Name": "Claim type required",
+          "Inputs": {
+            "amount": 100
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "Choose the claim type (K, I) for this expense."
+        }
+      ]
+    },
+    {
+      "Version": "AU-2025-SoftwareSubscriptions-v1",
+      "Category": "SoftwareSubscriptions",
+      "Label": "Software and subscriptions",
+      "Section": "Other work-related expenses",
+      "PaperReference": "D5 E",
+      "ClaimTypes": [],
+      "WholeAmountOnly": false,
+      "Parameters": {
+        "maxItemCost": 300,
+        "workUseAbove": 50
+      },
+      "Deductible": "round2(amount * workUsePercent / 100) - reimbursement",
+      "checks": [
+        {
+          "When": "amount \u003E maxItemCost",
+          "Status": "Unsupported",
+          "Reason": "Items costing more than ${maxItemCost} decline in value over their effective life; KuTax doesn\u0027t calculate that."
+        },
+        {
+          "When": "workUsePercent \u003C= workUseAbove",
+          "Status": "Unsupported",
+          "Reason": "An immediate deduction needs more than {workUseAbove}% work use; otherwise the item declines in value, which KuTax doesn\u0027t calculate."
+        }
+      ],
+      "examples": [
+        {
+          "Name": "At the limit, mainly for work",
+          "Inputs": {
+            "amount": 300,
+            "workUsePercent": 60
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        },
+        {
+          "Name": "Over the limit",
+          "Inputs": {
+            "amount": 300.01
+          },
+          "ClaimType": null,
+          "status": "Unsupported",
+          "deductible": null,
+          "reason": "Items costing more than $300 decline in value over their effective life; KuTax doesn\u0027t calculate that."
+        },
+        {
+          "Name": "Half work use isn\u0027t mainly for work",
+          "Inputs": {
+            "amount": 29.99,
+            "workUsePercent": 50
+          },
+          "ClaimType": null,
+          "status": "Unsupported",
+          "deductible": null,
+          "reason": "An immediate deduction needs more than 50% work use; otherwise the item declines in value, which KuTax doesn\u0027t calculate."
+        },
+        {
+          "Name": "Subscription at 80%",
+          "Inputs": {
+            "amount": 29.99,
+            "workUsePercent": 80
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        }
+      ]
+    },
+    {
+      "Version": "AU-2025-TaxAffairs-v1",
+      "Category": "TaxAffairs",
+      "Label": "Managing tax affairs",
+      "Section": "Cost of managing tax affairs",
+      "PaperReference": "D10 M",
+      "ClaimTypes": [],
+      "WholeAmountOnly": false,
+      "Parameters": {},
+      "Deductible": "round2(amount * workUsePercent / 100) - reimbursement",
+      "checks": [],
+      "examples": [
+        {
+          "Name": "Full work use",
+          "Inputs": {
+            "amount": 440,
+            "workUsePercent": 100
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        },
+        {
+          "Name": "Rounded work portion less reimbursement",
+          "Inputs": {
+            "amount": 123.45,
+            "workUsePercent": 50,
+            "reimbursement": 1
+          },
+          "ClaimType": null,
+          "status": "Candidate",
+          "deductible": 60.73,
+          "reason": "Calculated by the reviewed rule: round2(amount * workUsePercent / 100) - reimbursement."
+        },
+        {
+          "Name": "No work use",
+          "Inputs": {
+            "amount": 100,
+            "workUsePercent": 0
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        }
+      ]
+    },
+    {
+      "Version": "AU-2025-ToolsEquipment-v1",
+      "Category": "ToolsEquipment",
+      "Label": "Tools and equipment",
+      "Section": "Other work-related expenses",
+      "PaperReference": "D5 E",
+      "ClaimTypes": [],
+      "WholeAmountOnly": false,
+      "Parameters": {
+        "maxItemCost": 300,
+        "workUseAbove": 50
+      },
+      "Deductible": "round2(amount * workUsePercent / 100) - reimbursement",
+      "checks": [
+        {
+          "When": "amount \u003E maxItemCost",
+          "Status": "Unsupported",
+          "Reason": "Items costing more than ${maxItemCost} decline in value over their effective life; KuTax doesn\u0027t calculate that."
+        },
+        {
+          "When": "workUsePercent \u003C= workUseAbove",
+          "Status": "Unsupported",
+          "Reason": "An immediate deduction needs more than {workUseAbove}% work use; otherwise the item declines in value, which KuTax doesn\u0027t calculate."
+        }
+      ],
+      "examples": [
+        {
+          "Name": "At the limit, mainly for work",
+          "Inputs": {
+            "amount": 300,
+            "workUsePercent": 60
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        },
+        {
+          "Name": "Over the limit",
+          "Inputs": {
+            "amount": 300.01
+          },
+          "ClaimType": null,
+          "status": "Unsupported",
+          "deductible": null,
+          "reason": "Items costing more than $300 decline in value over their effective life; KuTax doesn\u0027t calculate that."
+        },
+        {
+          "Name": "Half work use isn\u0027t mainly for work",
+          "Inputs": {
+            "amount": 29.99,
+            "workUsePercent": 50
+          },
+          "ClaimType": null,
+          "status": "Unsupported",
+          "deductible": null,
+          "reason": "An immediate deduction needs more than 50% work use; otherwise the item declines in value, which KuTax doesn\u0027t calculate."
+        },
+        {
+          "Name": "Subscription at 80%",
+          "Inputs": {
+            "amount": 29.99,
+            "workUsePercent": 80
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        }
+      ]
+    },
+    {
+      "Version": "AU-2025-UnionFees-v1",
+      "Category": "UnionFees",
+      "Label": "Union fees",
+      "Section": "Other work-related expenses",
+      "PaperReference": "D5 E",
+      "ClaimTypes": [],
+      "WholeAmountOnly": false,
+      "Parameters": {},
+      "Deductible": "round2(amount * workUsePercent / 100) - reimbursement",
+      "checks": [],
+      "examples": [
+        {
+          "Name": "Full work use",
+          "Inputs": {
+            "amount": 440,
+            "workUsePercent": 100
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        },
+        {
+          "Name": "Rounded work portion less reimbursement",
+          "Inputs": {
+            "amount": 123.45,
+            "workUsePercent": 50,
+            "reimbursement": 1
+          },
+          "ClaimType": null,
+          "status": "Candidate",
+          "deductible": 60.73,
+          "reason": "Calculated by the reviewed rule: round2(amount * workUsePercent / 100) - reimbursement."
+        },
+        {
+          "Name": "No work use",
+          "Inputs": {
+            "amount": 100,
+            "workUsePercent": 0
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        }
+      ]
+    },
+    {
+      "Version": "AU-2025-WorkClothing-v1",
+      "Category": "WorkClothing",
+      "Label": "Work clothing",
+      "Section": "Work-related clothing, laundry and dry-cleaning expenses",
+      "PaperReference": "D3 C",
+      "ClaimTypes": [
+        "C",
+        "N",
+        "S",
+        "P"
+      ],
+      "WholeAmountOnly": false,
+      "Parameters": {},
+      "Deductible": "round2(amount * workUsePercent / 100) - reimbursement",
+      "checks": [],
+      "examples": [
+        {
+          "Name": "Full work use",
+          "Inputs": {
+            "amount": 440,
+            "workUsePercent": 100
+          },
+          "ClaimType": "P",
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        },
+        {
+          "Name": "Rounded work portion less reimbursement",
+          "Inputs": {
+            "amount": 123.45,
+            "workUsePercent": 50,
+            "reimbursement": 1
+          },
+          "ClaimType": "P",
+          "status": "Candidate",
+          "deductible": 60.73,
+          "reason": "Calculated by the reviewed rule: round2(amount * workUsePercent / 100) - reimbursement."
+        },
+        {
+          "Name": "No work use",
+          "Inputs": {
+            "amount": 100,
+            "workUsePercent": 0
+          },
+          "ClaimType": "P",
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "The rule couldn\u0027t be calculated for these amounts."
+        },
+        {
+          "Name": "Claim type required",
+          "Inputs": {
+            "amount": 100
+          },
+          "ClaimType": null,
+          "status": "NeedsReview",
+          "deductible": null,
+          "reason": "Choose the claim type (C, N, S, P) for this expense."
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "category": "UnionFees",
+      "amount": 120.00,
+      "workUse": 100,
+      "reimbursement": 0,
+      "claimType": null,
+      "Status": "Candidate",
+      "DeductibleAmount": 120.00,
+      "RuleVersion": "AU-2025-UnionFees-v1",
+      "entry": 120
+    },
+    {
+      "category": "SoftwareSubscriptions",
+      "amount": 88.50,
+      "workUse": 80,
+      "reimbursement": 0,
+      "claimType": null,
+      "Status": "Candidate",
+      "DeductibleAmount": 70.80,
+      "RuleVersion": "AU-2025-SoftwareSubscriptions-v1",
+      "entry": 70
+    },
+    {
+      "category": "PhoneInternet",
+      "amount": 99.99,
+      "workUse": 40,
+      "reimbursement": 5.50,
+      "claimType": null,
+      "Status": "Candidate",
+      "DeductibleAmount": 34.50,
+      "RuleVersion": "AU-2025-PhoneInternet-v1",
+      "entry": 34
+    },
+    {
+      "category": "Donations",
+      "amount": 50.00,
+      "workUse": 100,
+      "reimbursement": 0,
+      "claimType": null,
+      "Status": "Candidate",
+      "DeductibleAmount": 50.00,
+      "RuleVersion": "AU-2025-Donations-v1",
+      "entry": 50
+    },
+    {
+      "category": "SelfEducation",
+      "amount": 200.00,
+      "workUse": 100,
+      "reimbursement": 0,
+      "claimType": "K",
+      "Status": "Candidate",
+      "DeductibleAmount": 200.00,
+      "RuleVersion": "AU-2025-SelfEducation-v1",
+      "entry": 200
+    },
+    {
+      "category": "ToolsEquipment",
+      "amount": 301.00,
+      "workUse": 100,
+      "reimbursement": 0,
+      "claimType": null,
+      "Status": "Unsupported",
+      "DeductibleAmount": null,
+      "RuleVersion": "AU-2025-ToolsEquipment-v1",
+      "entry": null
+    }
+  ]
+}
