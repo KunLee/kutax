@@ -6,7 +6,7 @@ RUN npm ci --no-fund --no-audit
 COPY frontend/ ./
 RUN npm run build
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0.405 AS backend
+FROM mcr.microsoft.com/dotnet/sdk:11.0.101 AS backend
 WORKDIR /src
 COPY global.json Directory.Build.props NuGet.Config ./
 COPY backend/ ./backend/
