@@ -50,17 +50,19 @@ test.describe('signed-in tax flow', () => {
     await expect(page.getByText(merchant).first()).toBeVisible();
     await expect(page.getByText(`Unallocated receipt balance: ${merchant}`)).toHaveCount(0);
     await expect(page.getByText('$120.00').first()).toBeVisible();
-    const approve = page.getByRole('button', { name: /Approve / });
+    const approve = page.getByRole('button', { name: new RegExp(`Approve .*${merchant}|Approve Union`) });
     if (await approve.count()) {
       await page.locator('input[id^="approve-"]').first().check();
       await approve.first().click();
-      await expect(page.getByText(/Approved /)).toBeVisible();
     }
+    await expect(page.getByText(/edits require fresh approval/)).toBeVisible();
 
     await page.getByRole('button', { name: 'Check & prepare' }).click();
     await expect(page.getByText('Deductions you can claim')).toBeVisible();
     await page.locator('#pack-approve').check();
-    await page.getByRole('button', { name: 'Prepare tax package' }).click();
+    const prepare = page.getByRole('button', { name: 'Prepare tax package' });
+    await expect(prepare).toBeEnabled();
+    await prepare.click();
     await expect(page.getByText('Tax pack prepared', { exact: true })).toBeVisible({ timeout: 60_000 });
     await expect(page.locator('.chip', { hasText: 'Complete' })).toBeVisible({ timeout: 60_000 });
   });
@@ -112,7 +114,9 @@ async function reviewRules(page: Page) {
   await page.goto('/summary');
   await expect(page.locator('#rule-review')).toBeVisible();
   const review = page.getByRole('button', { name: /Record review of/ });
-  if (await review.count()) {
+  const reviewed = page.getByText('Administrator: tax rules for this year');
+  await expect(review.or(reviewed)).toBeVisible();
+  if (await review.isVisible()) {
     await page.locator('#batch-confirm').check();
     await review.click();
     await expect(page.getByText(/rules reviewed/)).toBeVisible();
