@@ -14,7 +14,7 @@ RUN dotnet restore backend/KuTax.Api/KuTax.Api.csproj --locked-mode
 RUN dotnet publish backend/KuTax.Api/KuTax.Api.csproj -c Release --no-restore -o /out /p:UseAppHost=false
 COPY --from=frontend /src/frontend/dist/kutax/browser/ /out/wwwroot/
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.16 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1 AS runtime
 USER root
 WORKDIR /app
 ENV ASPNETCORE_HTTP_PORTS=8080 \
