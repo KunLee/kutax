@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cachePolicyFor, proxyRequest } from '../src/index.js';
+import { cacheControlFor, cachePolicyFor, proxyRequest } from '../src/index.js';
 
 const env = {
   ORIGIN_URL: 'https://kutax-123.australia-southeast1.run.app',
@@ -61,4 +61,19 @@ test('caches only hashed build files, never pages or the API', () => {
   assert.equal(get('/favicon.svg'), undefined);
   assert.equal(get('/api/health/ready'), undefined);
   assert.equal(cachePolicyFor(new Request('https://kutax.com.au/main-A.js', { method: 'POST' }), '/main-A.js'), undefined);
+});
+
+test('overrides browser cache headers so hashed files stay immutable and pages stay uncached', async () => {
+  assert.equal(cacheControlFor('/main-TTYDZ34L.js'), 'public, max-age=31536000, immutable');
+  assert.equal(cacheControlFor('/'), 'no-cache');
+  assert.equal(cacheControlFor('/index.html'), 'no-cache');
+  assert.equal(cacheControlFor('/robots.txt'), 'no-cache');
+  assert.equal(cacheControlFor('/api/health/ready'), undefined);
+  const upstream = origin(new Response('<app-root></app-root>', { headers: { 'Cache-Control': 'max-age=14400', 'Content-Type': 'text/html' } }));
+  const page = await proxyRequest(new Request('https://kutax.com.au/'), env, upstream.fetch);
+  assert.equal(page.headers.get('Cache-Control'), 'no-cache');
+  assert.equal(page.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+  const hashed = origin(new Response('ok', { headers: { 'Cache-Control': 'max-age=14400' } }));
+  const asset = await proxyRequest(new Request('https://kutax.com.au/main-TTYDZ34L.js'), env, hashed.fetch);
+  assert.equal(asset.headers.get('Cache-Control'), 'public, max-age=31536000, immutable');
 });

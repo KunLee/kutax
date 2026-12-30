@@ -104,6 +104,7 @@ public sealed class ReceiptWorker(IServiceScopeFactory scopes,ILogger<ReceiptWor
                 .SetProperty(j=>j.ErrorCode,error).SetProperty(j=>j.AvailableAt,DateTimeOffset.UtcNow.AddSeconds(5*job.Attempts)).SetProperty(j=>j.LeaseUntil,(DateTimeOffset?)null),ct);
             if(status=="Failed"&&updated>0) await db.Documents.Where(d=>d.Id==document.Id).ExecuteUpdateAsync(s=>s.SetProperty(d=>d.Status,"ProcessingFailed"),ct);
             logger.LogWarning("Receipt job {JobId} attempt {Attempt} ended with {Code} ({ExceptionType}).",job.Id,job.Attempts,error,ex.GetType().Name);
+            if(status=="Failed") logger.LogError("Background job failed: receipt {JobId} {Code}", job.Id, error);
         }
         return true;
     }

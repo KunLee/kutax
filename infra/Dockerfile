@@ -6,7 +6,7 @@ RUN npm ci --no-fund --no-audit
 COPY frontend/ ./
 RUN npm run build
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0.402 AS backend
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405 AS backend
 WORKDIR /src
 COPY global.json Directory.Build.props NuGet.Config ./
 COPY backend/ ./backend/
@@ -14,7 +14,7 @@ RUN dotnet restore backend/KuTax.Api/KuTax.Api.csproj --locked-mode
 RUN dotnet publish backend/KuTax.Api/KuTax.Api.csproj -c Release --no-restore -o /out /p:UseAppHost=false
 COPY --from=frontend /src/frontend/dist/kutax/browser/ /out/wwwroot/
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.13 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16 AS runtime
 USER root
 WORKDIR /app
 ENV ASPNETCORE_HTTP_PORTS=8080 \

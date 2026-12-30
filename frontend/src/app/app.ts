@@ -51,6 +51,12 @@ export class App implements OnInit {
   confirmPassword = '';
   acknowledged = false;
   readonly mismatch = signal(false);
+  /** Path without query, used to show public legal and not-found pages while signed out. */
+  readonly path = signal(typeof location === 'undefined' ? '/' : location.pathname);
+  readonly publicPage = computed(() => isPublicShellPath(this.path()));
+  /** Same short notice as the tax-pack disclaimer in ReportText.cs. */
+  readonly disclaimer =
+    'KuTax prepares figures from receipts you confirmed and rules an administrator checked against ATO sources. It doesn’t lodge your return or give tax advice. Check anything you’re unsure about with the ATO or a registered tax agent.';
 
   constructor() {
     // While anything is being read, keep the header indicator (and every page using the counts) current.
@@ -60,7 +66,10 @@ export class App implements OnInit {
       clearTimeout(poll);
       if (reading && this.account()) poll = setTimeout(() => void this.session.refreshCounts(), 4000);
     });
-    this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => this.menuOpen.set(false));
+    this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((event) => {
+      this.menuOpen.set(false);
+      this.path.set(event.urlAfterRedirects.split('?')[0] || '/');
+    });
     // Once signed in: who shares with you and any invitations; and back to an invitation link that brought you here.
     effect(() => {
       if (!this.account()) return;
@@ -134,4 +143,16 @@ export class App implements OnInit {
   selectYear(value: string | number) {
     return this.session.selectYear(value);
   }
+}
+
+const workspaceExact = new Set(['/', '/review', '/review/quick', '/summary', '/history', '/reports', '/help', '/settings', '/rules', '/users']);
+const guid = /^\/(?:review|history|rules)\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
+const invite = /^\/invite\/[A-Za-z0-9_-]{20,100}$/;
+
+/** Signed-out visitors can open legal pages and unknown URLs; workspace routes still show sign-in. */
+export function isPublicShellPath(path: string) {
+  const value = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path || '/';
+  if (value === '/privacy' || value === '/terms' || value === '/contact') return true;
+  if (workspaceExact.has(value) || guid.test(value) || invite.test(value)) return false;
+  return true;
 }

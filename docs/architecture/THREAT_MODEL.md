@@ -1,6 +1,6 @@
 # KuTax threat model
 
-Reviewed: 10 October 2026, for the M6 personal-trial gate. Scope is the single-image deployment from [KUTAX_HANDOFF.md](KUTAX_HANDOFF.md): Angular SPA + ASP.NET Core API in one container, PostgreSQL, private RustFS and a private ClamAV service. Revisit this document when a trust boundary, external provider or deployment host changes.
+Reviewed: 10 October 2026, for the M6 personal-trial gate. Updated 30 December 2026 for the hosted personal deployment. Scope is the single-image application from [KUTAX_HANDOFF.md](KUTAX_HANDOFF.md): Angular SPA + ASP.NET Core API in one container. Local installs use PostgreSQL, private RustFS and ClamAV. Production uses Cloud Run in Sydney, Supabase PostgreSQL, Cloudflare R2 and a Cloudflare Worker on kutax.com.au. Revisit this document when a trust boundary, external provider or deployment host changes.
 
 ## Assets
 
@@ -66,4 +66,7 @@ Reviewed: 10 October 2026, for the M6 personal-trial gate. Scope is the single-i
 - **AI extraction accuracy is unmeasured.** The 100-receipt synthetic set exists, but the ≥95% evaluation requires an operator-configured provider and consent. Manual entry remains the default.
 - **Self-registration has no email verification or CAPTCHA**, and duplicate-email responses allow slow enumeration. Acceptable for a local or invited deployment, not for the open internet.
 - **Groq's vision model is a preview model** and may be withdrawn. Groq may store data in the US if Zero Data Retention is not enabled.
-- **Hosted CI has not run.** All evidence so far is local.
+- **Hosted CI has run and passed** on `dev` and `main` (for example [Build and test on main, 18 October 2026](https://github.com/KunLee/kutax/actions/runs/39131925423)). A passing workflow does not replace the remaining operational checks below.
+- **Production is live for personal use** at https://kutax.com.au with registration closed. Wider use still needs MFA, email verification, password reset, account deletion and the owner actions in [OWNER_ACTIONS.md](../operations/OWNER_ACTIONS.md).
+- **Cloudflare bot protection** can challenge automated clients, including some uptime checkers. Allow those checkers in the Cloudflare console if monitoring is enabled.
+- **FY 2026–27 rules are not activated.** Tax-rule values for that year need human review before tax season.
