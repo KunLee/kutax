@@ -135,11 +135,13 @@ app.Use(async (context, next) =>
     context.Response.Headers["X-Content-Type-Options"] = "nosniff";
     context.Response.Headers["Referrer-Policy"] = "no-referrer";
     context.Response.Headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
+    // Personal trial: keep the site out of search indexes until the owner decides otherwise.
+    context.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
     if (context.Request.Path.StartsWithSegments("/api")) context.Response.Headers.CacheControl = "no-store";
     await next(context);
 });
 app.UseDefaultFiles();
-app.UseStaticFiles();
+app.UseStaticFiles(new StaticFileOptions { OnPrepareResponse = ctx => StaticAssetCache.Apply(ctx.Context) });
 app.UseRouting();
 app.UseAuthentication();
 app.Use(async (context, next) =>
@@ -214,7 +216,20 @@ KuTax.Api.Features.Sharing.SharingEndpoints.MapSharing(app);
 KuTax.Api.Features.Reports.ReportEndpoints.MapReports(app);
 // An unknown API route must never return the SPA HTML with a success status.
 app.Map("/api/{**path}", () => Results.NotFound());
-app.MapFallbackToFile("index.html");
+app.MapGet("/robots.txt", () => Results.Text("User-agent: *\nDisallow: /\n", "text/plain"));
+app.MapFallback(async (HttpContext context, IWebHostEnvironment env) =>
+{
+    var file = env.WebRootFileProvider.GetFileInfo("index.html");
+    if (!file.Exists)
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
+    context.Response.StatusCode = SpaRoutes.IsKnown(context.Request.Path) ? StatusCodes.Status200OK : StatusCodes.Status404NotFound;
+    context.Response.ContentType = "text/html; charset=utf-8";
+    context.Response.Headers.CacheControl = "no-cache, no-store, must-revalidate";
+    await context.Response.SendFileAsync(file);
+});
 app.Run();
 
 public partial class Program;

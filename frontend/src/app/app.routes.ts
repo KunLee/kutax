@@ -22,6 +22,9 @@ export const routes: Routes = [
   { path: 'history/:id', loadComponent: () => import('./pages/history-detail-page').then((m) => m.HistoryDetailPage), title: 'Tax pack · KuTax' },
   { path: 'reports', loadComponent: () => import('./pages/reports-page').then((m) => m.ReportsPage), title: 'Reports · KuTax' },
   { path: 'help', loadComponent: () => import('./pages/help-page').then((m) => m.HelpPage), title: 'Help · KuTax' },
+  { path: 'privacy', loadComponent: () => import('./pages/legal-page').then((m) => m.LegalPage), data: { page: 'privacy' }, title: 'Privacy · KuTax' },
+  { path: 'terms', loadComponent: () => import('./pages/legal-page').then((m) => m.LegalPage), data: { page: 'terms' }, title: 'Terms · KuTax' },
+  { path: 'contact', loadComponent: () => import('./pages/legal-page').then((m) => m.LegalPage), data: { page: 'contact' }, title: 'Contact · KuTax' },
   { path: 'invite/:token', loadComponent: () => import('./pages/invite-page').then((m) => m.InvitePage), title: 'Invitation · KuTax' },
   { path: 'settings', loadComponent: () => import('./pages/settings-page').then((m) => m.SettingsPage), title: 'Settings · KuTax' },
   { path: 'rules', loadComponent: () => import('./management/rule-packs-page').then((m) => m.RulePacksPage), canActivate: [administrator], title: 'Tax rules · KuTax' },
@@ -32,5 +35,5 @@ export const routes: Routes = [
     canActivate: [administrator],
     title: 'Users · KuTax',
   },
-  { path: '**', redirectTo: '' },
+  { path: '**', loadComponent: () => import('./pages/not-found-page').then((m) => m.NotFoundPage), title: 'Not found · KuTax' },
 ];

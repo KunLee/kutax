@@ -1,6 +1,6 @@
 # KuTax implementation status
 
-Updated: 11 October 2026. Scope: M0 plus the owner's subsequent request for administrator account management and personal settings, following `KUTAX_HANDOFF.md`.
+Updated: 30 December 2026. Scope: M0 plus later owner-requested work, following `KUTAX_HANDOFF.md`. Hosted CI has run and passed; remaining owner actions are listed in [owner-actions.md](../operations/owner-actions.md).
 
 The owner's subsequent latest-stable requirement is recorded in [DEPENDENCIES.md](DEPENDENCIES.md) and AGENTS.md. The framework/tool/image baseline has been reviewed and updated, with one explicit Angular/TypeScript compatibility exception. Older illustrative version numbers are superseded by this maintained baseline.
 
@@ -363,4 +363,6 @@ The automated app accessibility audit is done. A manual screen-reader pass and t
   - The sign-in page loads on phone and desktop with no errors.
 - **Tests:** 91 API and 44 frontend tests pass.
 
-Remaining for the M6 gate: manual screen-reader and report-readability review, the AI evaluation (owner action), the real-receipt personal pilot after the owner reviews privacy/consent settings (owner action), a broad M5 regression after M6 changes, and hosted CI. Do not declare delivery-ready yet.
+**Review follow-up (30 December 2026).** Security servicing moved .NET packages and the runtime image to 10.0.16 / SDK 10.0.405, refreshed npm lock files (Zod 4.6.7, Angular 22.3.x with Vite 8.3.8), added Dependabot and a CI audit that fails on high or critical advisories. The sign-in page shows the bilingual tax-pack disclaimer. Draft Privacy, Terms and Contact pages are public. The site sends `noindex`, serves `robots.txt`, returns 404 for unknown browser routes, and caches hashed static files as immutable. Monitoring definitions live in `infra/monitoring/` and still need the owner to apply them. FY2026–27 rule values were not added.
+
+Remaining for the M6 gate: manual screen-reader and report-readability review, the AI evaluation (owner action), the real-receipt personal pilot after the owner reviews privacy/consent settings (owner action), a broad M5 regression after M6 changes, and the owner actions in [owner-actions.md](../operations/owner-actions.md). Hosted CI has since run and passed. Do not declare delivery-ready yet.

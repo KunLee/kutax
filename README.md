@@ -41,7 +41,7 @@
 
 <sub>Screenshots use the synthetic demo account; no real financial records.</sub>
 
-The product baseline is [the architecture handoff](docs/architecture/KUTAX_HANDOFF.md). See [implementation status and outstanding checks](docs/architecture/IMPLEMENTATION.md) and [foundation decisions](docs/adr/0001-foundation.md).
+The product baseline is [the architecture handoff](docs/architecture/KUTAX_HANDOFF.md). See [implementation status and outstanding checks](docs/architecture/IMPLEMENTATION.md), [foundation decisions](docs/adr/0001-foundation.md) and [owner actions that still need a person](docs/operations/owner-actions.md).
 
 Use the latest stable releases, with reviewed version pins and lock files. The [dependency baseline](docs/architecture/DEPENDENCIES.md) records versions, upstream references and the Angular/TypeScript compatibility exception.
 
@@ -58,7 +58,7 @@ It starts PostgreSQL, RustFS, ClamAV and Mailpit; builds the app image; backs up
 For development with live reload, use the steps below instead.
 
 
-Prerequisites: **.NET SDK 10.0.402**, **Node.js 26.11.1** (see `frontend/.nvmrc`), **npm 12.2.0**, **Docker Engine/Desktop with Compose v2 or Podman with a Compose provider**, and **PowerShell 7** for the configuration helper. Run commands from the repository root. On macOS/Linux, run the helper with `pwsh -File ./scripts/Initialize-Development.ps1`. Install the pinned npm version with `npm install --global npm@12.2.0` after selecting Node.
+Prerequisites: **.NET SDK 10.0.405**, **Node.js 26.11.1** (see `frontend/.nvmrc`), **npm 12.2.0**, **Docker Engine/Desktop with Compose v2 or Podman with a Compose provider**, and **PowerShell 7** for the configuration helper. Run commands from the repository root. On macOS/Linux, run the helper with `pwsh -File ./scripts/Initialize-Development.ps1`. Install the pinned npm version with `npm install --global npm@12.2.0` after selecting Node.
 
 With Podman, start its machine and replace `docker compose` below with `podman compose`. Check the provider with `podman compose version`. The complete local stack has been built and tested using Podman on Windows.
 
@@ -85,7 +85,7 @@ The setup helper generates independent random local credentials, writes ignored 
 
 The API runs at `http://localhost:5080`; Angular proxies `/api` to it. PostgreSQL (`5432`), RustFS S3 (`9000`) and RustFS console (`9001`) bind only to loopback. The RustFS console is at `http://localhost:9001`. Bucket `kutax-private` is created by the explicit setup command; no public access policy is installed. The local S3 account is the RustFS development administrator; production needs scoped credentials.
 
-Database migrations and bucket initialisation are explicit, repeatable commands, never automatic web-startup changes. Development seeding refuses to run outside the `Development` environment. Rerunning seeding keeps an existing account/password and grants the synthetic owner administrator access; changing the env file does not reset Identity passwords. Public registration and email-based recovery are closed.
+Database migrations and bucket initialisation are explicit, repeatable commands, never automatic web-startup changes. Development seeding refuses to run outside the `Development` environment. Rerunning seeding keeps an existing account/password and grants the synthetic owner administrator access; changing the env file does not reset Identity passwords. Production registration stays closed unless an operator enables `Registration:Enabled`. Email verification, self-service password recovery and MFA are not implemented.
 
 `GET /api/health/live` checks the process; `GET /api/health/ready` checks database connectivity, applied migrations and authenticated bucket access. Readiness failures return HTTP 503 without private service details. A missing `wwwroot` warning is expected when running the API alongside the Angular dev server; the published app includes those assets.
 
@@ -122,7 +122,7 @@ Sign in as `demo@kutax.test` and open **Users**. If upgrading the foundation, re
 - Created accounts and password resets require the user to choose a different password at next sign-in. Workspace APIs are blocked until this is complete.
 - **Personal settings** lets every user save their name and change their password using their current password. Other sessions are revoked on the next request.
 - Account edits, disabling and password resets revoke existing sessions. Disabling preserves records. Password resets also clear temporary lockout. No passwords, hashes or reset tokens are returned in user-list responses.
-- Administrator accounts are protected from these management actions. Their owners use Personal settings; administrator provisioning stays with the server operator. There is no account deletion, public registration, email verification/delivery, self-service forgotten-password flow or MFA in this slice.
+- Administrators can delete another empty account. Accounts that already hold receipts or tax packs can only be disabled. There is still no email verification, self-service forgotten-password flow or MFA. Production registration stays closed unless an operator turns it on.
 
 For an independently provisioned administrator, apply migrations, supply `BootstrapAdmin__Email` and `BootstrapAdmin__Password` through protected configuration, then run the application with `--bootstrap-admin`. For example, on an appropriately configured host:
 
@@ -136,7 +136,9 @@ Successful administrator mutations emit structured server logs containing actor/
 
 ## Sign-up
 
-When `Registration:Enabled` is true, the sign-in screen offers **Create account**. It is on for local development and the local Compose app, and off by default elsewhere. New accounts are ordinary members with every workspace feature. Administrator access still comes from `--bootstrap-admin` or an existing administrator. See [ADR 0005](docs/adr/0005-self-registration.md) for the limits: no email verification and no CAPTCHA.
+When `Registration:Enabled` is true, the sign-in screen offers **Create account**. It is on for local development and the local Compose app, and off by default elsewhere, including the current production deploy. New accounts are ordinary members with every workspace feature. Administrator access still comes from `--bootstrap-admin` or an existing administrator. An invitation can still create an account for the invited address while open registration is closed. See [ADR 0005](docs/adr/0005-self-registration.md) for the limits: no email verification and no CAPTCHA.
+
+Public draft pages, reachable without signing in: [Privacy](/privacy), [Terms](/terms) and [Contact](/contact) on a running instance. They are marked DRAFT and use placeholders such as `[ABN]` until the owner fills them in. The site currently asks crawlers not to index it.
 
 ## AI receipt reading (Groq or OpenAI)
 

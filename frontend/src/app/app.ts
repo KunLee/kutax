@@ -44,6 +44,14 @@ export class App implements OnInit {
   closeMenuOutside(event: Event) {
     if (this.menuOpen() && !(event.target instanceof Element && event.target.closest('.account'))) this.menuOpen.set(false);
   }
+  readonly path = signal(typeof location === 'undefined' ? '/' : location.pathname);
+  /** Signed-out visitors can open the draft legal pages and the not-found page without an account. */
+  readonly publicPage = computed(() => {
+    const path = this.path().replace(/\/+$/, '') || '/';
+    if (path === '/privacy' || path === '/terms' || path === '/contact') return true;
+    if (this.knownAnonymousPath(path) || this.knownWorkspacePath(path)) return false;
+    return true;
+  });
   readonly mode = signal<'signin' | 'register'>('signin');
   email = '';
   password = '';
@@ -60,7 +68,10 @@ export class App implements OnInit {
       clearTimeout(poll);
       if (reading && this.account()) poll = setTimeout(() => void this.session.refreshCounts(), 4000);
     });
-    this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => this.menuOpen.set(false));
+    this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((event) => {
+      this.menuOpen.set(false);
+      this.path.set(event.urlAfterRedirects.split('?')[0] || '/');
+    });
     // Once signed in: who shares with you and any invitations; and back to an invitation link that brought you here.
     effect(() => {
       if (!this.account()) return;
@@ -125,6 +136,27 @@ export class App implements OnInit {
   async signOut() {
     this.menuOpen.set(false);
     if (await this.session.signOut()) await this.router.navigateByUrl('/');
+  }
+
+  private knownAnonymousPath(path: string) {
+    return path === '/' || path.startsWith('/invite/');
+  }
+
+  private knownWorkspacePath(path: string) {
+    return (
+      path === '/review' ||
+      path === '/review/quick' ||
+      path.startsWith('/review/') ||
+      path === '/summary' ||
+      path === '/history' ||
+      path.startsWith('/history/') ||
+      path === '/reports' ||
+      path === '/help' ||
+      path === '/settings' ||
+      path === '/rules' ||
+      path.startsWith('/rules/') ||
+      path === '/users'
+    );
   }
 
   accountUpdated(account: Account) {

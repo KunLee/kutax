@@ -56,6 +56,19 @@ describe('workspace', () => {
     expect(fixture.nativeElement.querySelector('h2').textContent).toContain('Welcome to KuTax');
     expect(fixture.nativeElement.querySelector('input[type=password]')).toBeTruthy();
     expect(fixture.nativeElement.querySelector('[role=alert]')).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('doesn’t lodge your return or give tax advice');
+    expect(fixture.nativeElement.textContent).toContain('KuTax 不代你提交报税表，也不提供税务建议');
+    expect(fixture.nativeElement.querySelector('a[href="/privacy"]')).toBeTruthy();
+  });
+
+  it('opens the draft privacy page without signing in', async () => {
+    const { fixture } = await setup();
+    await TestBed.inject(Router).navigateByUrl('/privacy');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Privacy Policy');
+    expect(fixture.nativeElement.textContent).toContain('DRAFT');
+    expect(fixture.nativeElement.querySelector('input[type=password]')).toBeNull();
   });
 
   it('shows the selected financial year without invented receipt or deduction totals', async () => {

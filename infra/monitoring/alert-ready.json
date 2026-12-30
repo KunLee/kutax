@@ -1,0 +1,25 @@
+{
+  "displayName": "KuTax ready check failing",
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "HTTPS uptime check for /api/health/ready",
+      "conditionThreshold": {
+        "filter": "resource.type = \"uptime_url\" AND metric.type = \"monitoring.googleapis.com/uptime_check/check_passed\"",
+        "comparison": "COMPARISON_LT",
+        "thresholdValue": 1,
+        "duration": "300s",
+        "aggregations": [
+          {
+            "alignmentPeriod": "300s",
+            "perSeriesAligner": "ALIGN_FRACTION_TRUE"
+          }
+        ]
+      }
+    }
+  ],
+  "documentation": {
+    "content": "GET /api/health/ready failed. Check Cloud Run, Supabase and the R2 bucket. The endpoint returns 503 without private details when a dependency is down.",
+    "mimeType": "text/markdown"
+  }
+}

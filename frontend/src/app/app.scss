@@ -330,6 +330,26 @@ main {
   margin: 20px 0 0;
   padding-top: 16px;
 }
+.disclaimer {
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 16px 0 0;
+  padding-top: 12px;
+  p { margin: 0 0 8px; }
+}
+.welcome-footer {
+  align-items: center;
+  color: var(--ink-soft);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 13px;
+  gap: 12px 18px;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  nav { display: flex; flex-wrap: wrap; gap: 12px; }
+}
 
 // ---------- Tablets and phones ----------
 @media (max-width: 960px) {
@@ -373,7 +393,9 @@ main {
     padding: 0 16px;
   }
   .footer {
-    display: none;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 16px;
   }
   .welcome {
     grid-template-areas: 'copy' 'board' 'signin';

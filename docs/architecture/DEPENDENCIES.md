@@ -1,13 +1,14 @@
 # Stable dependency baseline
 
-Verified: 10 October 2026. The owner requires the latest stable releases across the solution. Check official release metadata and package registries when adding dependencies and before each milestone. Exclude previews, release candidates, beta/alpha versions and nightly builds. Pin the reviewed release and refresh its lock file; do not use floating `latest` image tags. Pinning makes today's stable selection reproducible, while the next review identifies subsequent releases.
+Verified: 30 December 2026. The owner requires the latest stable releases across the solution. Check official release metadata and package registries when adding dependencies and before each milestone. Exclude previews, release candidates, beta/alpha versions and nightly builds. Pin the reviewed release and refresh its lock file; do not use floating `latest` image tags. Pinning makes today's stable selection reproducible, while the next review identifies subsequent releases.
 
 | Component | Selected stable version |
 |---|---|
-| .NET SDK | 10.0.402 |
-| ASP.NET Core, EF Core, Identity, EF CLI, Microsoft.Extensions | 10.0.13 |
-| Angular framework, CLI and build tools | 22.2.2 |
-| Node.js | 26.11.1, current stable release |
+| .NET SDK | 10.0.405 |
+| ASP.NET Core, EF Core, Identity, EF CLI, Microsoft.Extensions | 10.0.16 |
+| Angular framework and compiler | 22.3.4 |
+| Angular CLI and build tools | 22.3.2 |
+| Node.js | 26.11.1, pinned; Node 26.15.1 is the later 26 LTS |
 | npm | 12.2.0 |
 | PostgreSQL | 18.6 |
 | RustFS | 1.0.1, pinned registry digest retained |
@@ -22,7 +23,7 @@ Verified: 10 October 2026. The owner requires the latest stable releases across 
 
 ## Compatibility exception
 
-The latest standalone TypeScript release is **7.0.2**, but Angular compiler-cli **22.2.2** declares a TypeScript peer dependency of **`>=6.0 <6.1`**. Use **6.0.3**, the newest stable supported release. Do not bypass peer checks or disable Angular's compiler-version check. Revisit this exception when a stable Angular release supports TypeScript 7.
+The latest standalone TypeScript release is **7.0.2**, but Angular compiler-cli **22.3.4** declares a TypeScript peer dependency of **`>=6.0 <6.1`**. Use **6.0.3**, the newest stable supported release. Do not bypass peer checks or disable Angular's compiler-version check. Revisit this exception when a stable Angular release supports TypeScript 7.
 
 Node 26 is a stable Current release, and Angular 22's supported Node range includes 26. Selecting only older LTS versions would not meet the owner's latest-stable preference. .NET 11 and PostgreSQL 19 are still prereleases at this review and are excluded. Framework-owned transitive dependencies remain governed by their supported constraints and the reviewed lock files; do not blindly override them to incompatible versions.
 
@@ -31,7 +32,7 @@ Node 26 is a stable Current release, and Angular 22's supported Node range inclu
 Tests use the current Microsoft Testing Platform integration (`xunit.v3.mtp-v2` and `coverlet.MTP`), with the .NET 10 runner selected in `global.json`. Commands use `dotnet test --solution` / `--project`. npm 12's explicit install-script allowlist is pinned to the reviewed native Angular build dependencies in `frontend/package.json`; fresh `npm ci` uses that same list locally, in CI and in the image build.
 
 - [.NET stable downloads](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) and [machine-readable release index](https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json).
-- [Angular compatibility](https://angular.dev/reference/versions), [compiler-cli peer metadata](https://registry.npmjs.org/@angular%2fcompiler-cli/22.2.2) and [TypeScript registry](https://registry.npmjs.org/typescript).
+- [Angular compatibility](https://angular.dev/reference/versions), [compiler-cli peer metadata](https://registry.npmjs.org/@angular%2fcompiler-cli/22.3.4) and [TypeScript registry](https://registry.npmjs.org/typescript).
 - [Node 26.11.1 release](https://nodejs.org/en/blog/release/v26.11.1) and [Node release index](https://nodejs.org/dist/index.json).
 - [PostgreSQL supported versions](https://www.postgresql.org/support/versioning/) and [RustFS releases](https://github.com/rustfs/rustfs/releases).
 - [npm registry](https://registry.npmjs.org/), [NuGet registry](https://api.nuget.org/v3/index.json) and [xUnit migration instructions](https://xunit.net/docs/getting-started/v3/migration).
@@ -55,10 +56,14 @@ Foreign-currency estimates use the [RBA F11.1 daily exchange-rate table](https:/
 
 Groq extraction reads PDF text with [PdfPig 0.1.16](https://www.nuget.org/packages/PdfPig), the latest stable release, verified 10 October 2026. It is Apache-2.0 licensed, fully managed code with no native binaries, and has no dependencies on .NET 8 or later. Lock files are refreshed. See [ADR 0006](../adr/0006-groq-extraction.md).
 
-Managed hosting (ADR 0012) adds [Microsoft.AspNetCore.DataProtection.EntityFrameworkCore 10.0.13](https://www.nuget.org/packages/Microsoft.AspNetCore.DataProtection.EntityFrameworkCore), the latest stable release (verified 14 October 2026), which matches the ASP.NET Core 10.0.13 runtime. It keeps data-protection keys in PostgreSQL. The Cloud Run ClamAV sidecar builds on the same pinned `clamav/clamav:1.5.4` digest and adds signatures at build time. `infra/cloudrun/cloudbuild.yaml` uses Google's `gcr.io/cloud-builders/docker` builder, which Cloud Build maintains.
+Managed hosting (ADR 0012) adds [Microsoft.AspNetCore.DataProtection.EntityFrameworkCore 10.0.16](https://www.nuget.org/packages/Microsoft.AspNetCore.DataProtection.EntityFrameworkCore), which matches the ASP.NET Core 10.0.16 runtime. It keeps data-protection keys in PostgreSQL. The Cloud Run ClamAV sidecar builds on the same pinned `clamav/clamav:1.5.4` digest and adds signatures at build time. `infra/cloudrun/cloudbuild.yaml` uses Google's `gcr.io/cloud-builders/docker` builder, which Cloud Build maintains.
 
 Sharing invitations (ADR 0013) are sent with [MailKit 4.18.1](https://www.nuget.org/packages/MailKit), the latest stable release (published 27 September 2026, verified 13 October 2026), through any SMTP provider. Local development adds [Mailpit v1.31.5](https://github.com/axllent/mailpit/releases) (`axllent/mailpit:v1.31.5`, pinned by digest), the latest stable release, which catches every email at http://localhost:8025 and sends nothing out.
 
-**.NET 10.0.13 servicing (14 October 2026).** NuGet audit flagged `System.Security.Cryptography.Pkcs` and `System.Security.Cryptography.Xml` 10.0.12 and earlier (GHSA-2fmv-rv2c-59x7, GHSA-846f-f764-76mx, GHSA-7hqp-7c5m-4vq6). All Microsoft packages, the EF CLI, the runtime image (`aspnet:10.0.13`) and the SDK (10.0.402, also in the build image) were moved to the fixed servicing release. MimeKit 4.18.1, a dependency of MailKit 4.18.1 (still the latest), asks for Pkcs 10.0.0. The infrastructure project therefore references `System.Security.Cryptography.Pkcs` 10.0.13 directly; remove that pin once MimeKit requires a fixed version. `dotnet list package --vulnerable --include-transitive` reports nothing.
+**.NET 10.0.13 servicing (14 October 2026).** NuGet audit flagged `System.Security.Cryptography.Pkcs` and `System.Security.Cryptography.Xml` 10.0.12 and earlier (GHSA-2fmv-rv2c-59x7, GHSA-846f-f764-76mx, GHSA-7hqp-7c5m-4vq6). All Microsoft packages, the EF CLI, the runtime image (`aspnet:10.0.13`) and the SDK (10.0.402, also in the build image) were moved to the fixed servicing release. MimeKit 4.18.1, a dependency of MailKit 4.18.1, asks for Pkcs 10.0.0. The infrastructure project therefore references `System.Security.Cryptography.Pkcs` directly.
+
+**.NET 10.0.16 servicing (30 December 2026).** GHSA-fq9x-gv3c-8fxr affects `Microsoft.Extensions.Identity.Core` through 10.0.15. Microsoft packages, the EF CLI, `aspnet:10.0.16` and SDK 10.0.405 are pinned to the December 2026 servicing release. The Pkcs pin moved to 10.0.16.
+
+**npm servicing (30 December 2026).** Angular 22.3.2 build tools pull Vite 8.3.8, which includes the 8.3.7 fix for GHSA-p4f5-76q4-ffq7. An npm override pins Zod to 4.6.7 (GHSA-mrhx-c7xc-m3w5 is fixed in 4.6.6).
 
 **Continuous deployment (15 October 2026).** `.github/workflows/deploy.yml` uses [google-github-actions/auth v3.0.0](https://github.com/google-github-actions/auth/releases) and [google-github-actions/setup-gcloud v3.0.1](https://github.com/google-github-actions/setup-gcloud/releases), the latest stable releases, verified 15 October 2026 (alongside `actions/checkout` v7.0.1 already used by CI). Authentication is Workload Identity Federation, with no stored service-account key.

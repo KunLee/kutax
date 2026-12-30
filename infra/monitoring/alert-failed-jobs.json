@@ -1,0 +1,25 @@
+{
+  "displayName": "KuTax failed background jobs",
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "Failed receipt, export or rule-pack jobs",
+      "conditionThreshold": {
+        "filter": "resource.type = \"cloud_run_revision\" AND metric.type = \"logging.googleapis.com/user/kutax_failed_background_jobs\"",
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 5,
+        "duration": "900s",
+        "aggregations": [
+          {
+            "alignmentPeriod": "300s",
+            "perSeriesAligner": "ALIGN_DELTA"
+          }
+        ]
+      }
+    }
+  ],
+  "documentation": {
+    "content": "Background workers logged repeated job failures. Check receipt reading, tax-pack export and rule-pack drafting. Logs omit receipt contents.",
+    "mimeType": "text/markdown"
+  }
+}

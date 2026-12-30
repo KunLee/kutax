@@ -114,9 +114,15 @@
   </main>
   <footer class="footer">
     <span>{{ 'KuTax keeps your documents in private storage, served only to your account.' | t }}</span>
-    <span><a routerLink="/help">{{ 'Help' | t }}</a> {{ '· Preparation only · KuTax never lodges your return.' | t }}</span>
+    <span>
+      <a routerLink="/help">{{ 'Help' | t }}</a>
+      · <a routerLink="/privacy">{{ 'Privacy Policy' | t }}</a>
+      · <a routerLink="/terms">{{ 'Terms of Use' | t }}</a>
+      · <a routerLink="/contact">{{ 'Contact' | t }}</a>
+      {{ '· Preparation only · KuTax never lodges your return.' | t }}
+    </span>
   </footer>
-} @else {
+} @else if (!publicPage()) {
   <main id="main" class="welcome" [class.has-invite]="invite()">
     <section class="welcome-board" aria-hidden="true">
       <span class="board-label"><span class="live-dot"></span>{{ 'Smart receipt inbox' | t }}</span>
@@ -193,6 +199,37 @@
         <p class="muted small signin-note"><app-icon name="shield" [size]="16" />
           {{ 'Already have an account?' | t }} <button class="link" type="button" (click)="switchMode('signin')">{{ 'Sign in' | t }}</button></p>
       }
+      <div class="disclaimer">
+        <p>KuTax prepares figures from receipts you confirmed and rules an administrator checked against ATO sources. It doesn’t lodge your return or give tax advice. Check anything you’re unsure about with the ATO or a registered tax agent.</p>
+        <p lang="zh-CN">KuTax 根据你确认过的收据，以及管理员对照 ATO 资料核实过的规则计算金额。KuTax 不代你提交报税表，也不提供税务建议。如有疑问，请向 ATO 或注册税务代理确认。以英文版为准。</p>
+      </div>
     </section>
+    <footer class="welcome-footer">
+      <button type="button" class="link" (click)="i18n.set(i18n.language() === 'zh' ? 'en' : 'zh')" [attr.lang]="i18n.language() === 'zh' ? 'en-AU' : 'zh-CN'">{{ i18n.language() === 'zh' ? 'English' : '切换到中文' }}</button>
+      <nav [attr.aria-label]="'Legal' | t">
+        <a routerLink="/privacy">{{ 'Privacy Policy' | t }}</a>
+        <a routerLink="/terms">{{ 'Terms of Use' | t }}</a>
+        <a routerLink="/contact">{{ 'Contact' | t }}</a>
+      </nav>
+    </footer>
   </main>
+} @else {
+  <header class="header">
+    <a class="brand" routerLink="/" [attr.aria-label]="'KuTax home' | t">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+      <span class="brand-name">KuTax</span>
+    </a>
+    <button type="button" class="link" (click)="i18n.set(i18n.language() === 'zh' ? 'en' : 'zh')">{{ i18n.language() === 'zh' ? 'English' : '切换到中文' }}</button>
+  </header>
+  <main id="main" tabindex="-1">
+    <router-outlet />
+  </main>
+  <footer class="footer">
+    <nav [attr.aria-label]="'Legal' | t">
+      <a routerLink="/privacy">{{ 'Privacy Policy' | t }}</a>
+      · <a routerLink="/terms">{{ 'Terms of Use' | t }}</a>
+      · <a routerLink="/contact">{{ 'Contact' | t }}</a>
+    </nav>
+    <a routerLink="/">{{ 'Back to KuTax' | t }}</a>
+  </footer>
 }

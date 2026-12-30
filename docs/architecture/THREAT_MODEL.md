@@ -1,6 +1,6 @@
 # KuTax threat model
 
-Reviewed: 10 October 2026, for the M6 personal-trial gate. Scope is the single-image deployment from [KUTAX_HANDOFF.md](KUTAX_HANDOFF.md): Angular SPA + ASP.NET Core API in one container, PostgreSQL, private RustFS and a private ClamAV service. Revisit this document when a trust boundary, external provider or deployment host changes.
+Reviewed: 10 October 2026, for the M6 personal-trial gate. Updated 30 December 2026 after hosted CI had run and the production deploy used Cloud Run, Supabase and Cloudflare R2. Scope is the single-image deployment from [KUTAX_HANDOFF.md](KUTAX_HANDOFF.md): Angular SPA + ASP.NET Core API in one container, PostgreSQL, private object storage and a private ClamAV service. Revisit this document when a trust boundary, external provider or deployment host changes.
 
 ## Assets
 
@@ -66,4 +66,8 @@ Reviewed: 10 October 2026, for the M6 personal-trial gate. Scope is the single-i
 - **AI extraction accuracy is unmeasured.** The 100-receipt synthetic set exists, but the ≥95% evaluation requires an operator-configured provider and consent. Manual entry remains the default.
 - **Self-registration has no email verification or CAPTCHA**, and duplicate-email responses allow slow enumeration. Acceptable for a local or invited deployment, not for the open internet.
 - **Groq's vision model is a preview model** and may be withdrawn. Groq may store data in the US if Zero Data Retention is not enabled.
-- **Hosted CI has not run.** All evidence so far is local.
+- **Hosted CI has run and passed** on `dev` and `main` (latest successful **Build and test** and **Deploy to Cloud Run** on 18 October 2026). That does not replace the owner actions in [owner-actions.md](../operations/owner-actions.md).
+- **Public legal pages are drafts.** Privacy, terms and contact pages describe the current code and still need owner review, a real ABN and a contact address.
+- **Search indexing is discouraged, not a security control.** `noindex` and `robots.txt` keep a personal trial out of search results. They do not protect tax records.
+- **Uptime and error alerts are defined in `infra/monitoring/` but are not applied by this repository.** Creating them needs the owner's Google Cloud access.
+- **Cloudflare may still serve its own managed `robots.txt`.** The app now serves `Disallow: /`. If the live file is still Cloudflare's content-signal text, the owner must turn that managed file off in the Cloudflare console.
