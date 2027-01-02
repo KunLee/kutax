@@ -1,6 +1,7 @@
 # KuTax on Cloud Run: the app (Angular + API in one image) with ClamAV beside it in the same instance.
-# Scales to zero when nobody is using it. While an instance is up its CPU stays on (instance-based billing), so
-# receipt reading, tax packs and rule drafting keep going between requests; work left queued resumes on the next visit.
+# Scales to zero when nobody is using it. Request-based billing: CPU is allocated while requests are processed
+# (and during startup), so idle instances cost nothing. Background work (receipt reading, tax packs, rule drafting)
+# progresses while the instance is serving; work left queued resumes on the next visit.
 # Placeholders in ${...} are filled by scripts/Deploy-CloudRun.ps1; secrets come from Secret Manager, never this file.
 apiVersion: serving.knative.dev/v1
 kind: Service
@@ -15,7 +16,7 @@ spec:
         autoscaling.knative.dev/minScale: "0"
         # One instance keeps cost bounded for a personal workspace; queued work uses leases, so more would be safe.
         autoscaling.knative.dev/maxScale: "1"
-        run.googleapis.com/cpu-throttling: "false"
+        run.googleapis.com/cpu-throttling: "true"
         run.googleapis.com/startup-cpu-boost: "true"
         run.googleapis.com/execution-environment: gen2
     spec:
