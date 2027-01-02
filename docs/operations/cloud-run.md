@@ -1,6 +1,6 @@
 # Deploying KuTax to Google Cloud Run
 
-KuTax runs as one Cloud Run service. The app container holds the Angular site and the API, and ClamAV runs beside it as a sidecar in the same instance. PostgreSQL is on Supabase and files are in Cloudflare R2. The service scales to zero when nobody is using it. While an instance is up, its CPU stays on (instance-based billing), so receipt reading, tax packs and rule drafting keep going between page requests. Work left queued resumes on the next visit.
+KuTax runs as one Cloud Run service. The app container holds the Angular site and the API, and ClamAV runs beside it as a sidecar in the same instance. PostgreSQL is on Supabase and files are in Cloudflare R2. The service scales to zero when nobody is using it. Billing is request-based: CPU is allocated while requests are processed (and during startup), so an idle instance costs nothing. Background work (receipt reading, tax packs and rule drafting) progresses while the instance is serving; work left queued resumes on the next visit. (Switched from instance-based billing on 2 Jan 2027: scanner traffic was keeping an instance billable ~40% of December for ~A$72/month with negligible real usage.)
 
 Everything is in Australia: Cloud Run `australia-southeast1` (Sydney), Supabase `ap-southeast-2` (Sydney) and R2 with the Oceania location hint.
 
