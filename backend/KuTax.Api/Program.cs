@@ -30,6 +30,7 @@ builder.Services.AddSingleton<KuTax.Infrastructure.Rules.RuleCheckRequests>();
 builder.Services.AddSingleton<KuTax.Infrastructure.Email.IEmailSender, KuTax.Infrastructure.Email.SmtpEmailSender>();
 if (builder.Configuration.GetValue("Processing:Enabled",true)) builder.Services.AddHostedService<KuTax.Infrastructure.Rules.RulePackWorker>();
 builder.Services.AddProblemDetails();
+builder.Services.AddOpenApi();
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
@@ -195,6 +196,7 @@ app.Use(async (context, next) =>
     }
     await next(context);
 });
+if (app.Environment.IsDevelopment()) app.MapOpenApi();
 app.MapGet("/api/health/live", () => Results.Ok(new { status = "ok" }));
 app.MapGet("/api/health/ready", async (KuTaxDbContext db, StorageSetup storage, CancellationToken ct) =>
 {

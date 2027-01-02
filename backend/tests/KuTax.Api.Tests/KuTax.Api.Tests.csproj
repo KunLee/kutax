@@ -24,4 +24,8 @@
     <ProjectReference Include="..\..\KuTax.Api\KuTax.Api.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="Goldens\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

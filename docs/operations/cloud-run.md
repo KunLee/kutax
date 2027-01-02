@@ -96,7 +96,7 @@ See [monitoring.md](monitoring.md) for uptime and error alerts, and [OWNER_ACTIO
 
 **Protect `main`** (*Settings → Branches → Add rule* for `main`, or a ruleset):
 - require a pull request before merging;
-- require the status checks **foundation** and **merge-source** to pass;
+- require the status checks **foundation**, **regression** and **merge-source** to pass;
 - block force pushes and deletion.
 
 Then the only way into production is a tested merge from `dev`.

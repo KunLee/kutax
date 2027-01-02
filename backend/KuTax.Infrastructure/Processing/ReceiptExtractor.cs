@@ -12,18 +12,17 @@ public sealed class ReceiptExtractor(IAiOptionsSource settings, IConfiguration c
     public async Task<(ReceiptCandidate Candidate,string Provider,string Model)> ExtractAsync(ReceiptDocument document,Stream content,bool consent,CancellationToken ct)
     {
         var options=await settings.GetAsync(ct);
-        if (!consent || !AiPrivacy.Configured(options))
+        // Development-only fixtures let tests exercise consent and recognition without calling a provider.
+        if (configuration.GetValue<bool>("Ai:SyntheticFixtures"))
         {
-            if (configuration.GetValue<bool>("Ai:SyntheticFixtures"))
-            {
-                using var reader = new StreamReader(content,Encoding.UTF8,leaveOpen:true);
-                var buffer = new char[8192]; var read=await reader.ReadAsync(buffer,ct);
-                var text=new string(buffer,0,read); const string marker="%KUTAX-SYNTHETIC:";
-                var start=text.IndexOf(marker,StringComparison.Ordinal);
-                if(start>=0) { var encoded=text[(start+marker.Length)..].Split('\n','\r')[0]; return (ReceiptCandidate.Parse(Encoding.UTF8.GetString(Convert.FromBase64String(encoded))),"Synthetic fixture","fixture-v1"); }
-            }
-            return (ReceiptCandidate.Empty,"Manual","manual-v1");
+            using var reader = new StreamReader(content,Encoding.UTF8,leaveOpen:true);
+            var buffer = new char[8192]; var read=await reader.ReadAsync(buffer,ct);
+            var text=new string(buffer,0,read); const string marker="%KUTAX-SYNTHETIC:";
+            var start=text.IndexOf(marker,StringComparison.Ordinal);
+            if(start>=0) { var encoded=text[(start+marker.Length)..].Split('\n','\r')[0]; return (ReceiptCandidate.Parse(Encoding.UTF8.GetString(Convert.FromBase64String(encoded))),"Synthetic fixture","fixture-v1"); }
         }
+        if (!consent || !AiPrivacy.Configured(options))
+            return (ReceiptCandidate.Empty,"Manual","manual-v1");
         var endpoint=AiPrivacy.Endpoint(options);
         if (!Uri.TryCreate(endpoint,UriKind.Absolute,out var uri) || uri.Scheme!="https") throw new InvalidOperationException("AI requires HTTPS.");
         var model=options.Model!;

@@ -438,5 +438,11 @@ FodyWeavers.xsd
 # Local database backups taken by scripts/Start-Local.ps1 (they contain your records).
 infra/backups/
 
+# Coverage and end-to-end output.
+TestResults/
+e2e/node_modules/
+e2e/test-results/
+e2e/playwright-report/
+
 # Wrangler local state (infra/cloudflare).
 .wrangler/
